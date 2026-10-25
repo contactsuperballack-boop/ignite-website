@@ -4,7 +4,7 @@
   var WA = "2347042929458", MAIL = "contact.superballack@gmail.com";
   var BOOKING_URL = "";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var BUILD = ["Websites and web apps", "Mobile apps and SaaS", "MCPs, Skills and internal tools", "SI assistants and agents", "Knowledge and RAG systems", "Product design and strategy"];
+  var BUILD = ["Mobile apps, websites and SaaS", "MCPs, Skills & Plugins", "AI assistants and Agents", "Knowledge and RAG systems", "Product design & Strategy"];
   var STUDIOS = ["Motion Graphics", "UI/UX & Graphic Designs", "Scripting & Strategy", "Image & Video Production", "Sound & Voice", "Branding", "Sales & Affiliate Marketing", "Automated Systems & Agents"];
   var AREAS = ["AI and technology (models, prompting, agents)", "Web and app development", "Motion graphics, 3D and design", "Data analytics and data science", "UI/UX and product", "Digital marketing", "Content creation and social media", "Not sure yet"];
   var s = {}, started = false, onText = null;
@@ -141,7 +141,7 @@
     bot("Which would you like to know about?", function () {
       ask(["iBuild", "iStudios", "Ignite Academy", "The six services"], function (t) {
         var txt, link;
-        if (t === "iBuild") { txt = "iBuild is the build engine of Ignite. It builds websites, web and mobile apps, SaaS, MCPs, skills, internal tools and AI assistants."; link = { t: "Open iBuild", href: "/build/" }; }
+        if (t === "iBuild") { txt = "iBuild is the build engine of Ignite. It builds mobile apps, websites and SaaS, MCPs, skills and plugins, AI assistants and agents, and knowledge and RAG systems."; link = { t: "Open iBuild", href: "/build/" }; }
         else if (t === "iStudios") { txt = "Ignite Studios is the creative engine of Ignite: motion graphics, branding, design, video and sound, for businesses, creators and public-sector teams across Nigeria."; link = { t: "Open iStudios", href: "/studios/" }; }
         else if (t === "Ignite Academy") { txt = "Ignite Academy trains SI-native experts in AI, agents, vibe coding, security, cloud, design, data and marketing. No dates or fees are announced yet, but you can join the waitlist."; link = { t: "Open the Academy", href: "/academy/" }; }
         else { txt = "Ignite provides SI Products, Data, Experts, Evaluation, Benchmark and Intelligence, each delivered as a service."; link = { t: "See the services", href: "/#services" }; }

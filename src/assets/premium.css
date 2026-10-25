@@ -42,7 +42,7 @@ footer{padding:64px 0 88px;font-size:14px}
 .wrap.legal{max-width:856px;padding:96px 48px 120px}.legal h2{margin:56px 0 12px;font-size:26px}
 @media(max-width:860px){
   .wrap{padding:0 24px}header .wrap{height:68px}
-  .wrap.hero{padding:64px 24px 72px;gap:48px;grid-template-columns:1fr}
+  .wrap.hero{padding:64px 24px 72px;gap:32px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
   section{padding:96px 0}.sub{margin-bottom:48px;font-size:18px}
   .arm,.svcd>div,.grid3>div,.steps>div{padding:36px 28px}.princ>div{padding:32px 26px}
   .abt{gap:40px;margin-bottom:56px}.abt p:first-child{font-size:20px}
@@ -109,14 +109,30 @@ header .btn{overflow-wrap:normal}
 .legal p,.legal li,.legal a{overflow-wrap:anywhere}
 body{overflow-x:clip}
 
-/* Main hero: headline on two lines across the full width, copy and artwork side by side below */
-@media(min-width:861px){
-.wrap.hero.hero-home{grid-template-columns:1fr 1fr;grid-template-areas:"meta meta" "title title" "lead frame" "cta frame";column-gap:80px;row-gap:0;padding-top:88px;padding-bottom:104px}
-.hero-home>div:first-child{display:contents}
-.hero-home .meta{grid-area:meta}
-.hero-home h1{grid-area:title;font-size:clamp(34px,5.2vw,72px);margin:24px 0 48px}
-.hero-home .lead{grid-area:lead;align-self:end;margin-bottom:24px}
-.hero-home .cta{grid-area:cta;align-self:start}
-.hero-home .frame{grid-area:frame}
+/* Main hero: text left, artwork right */
+@media(min-width:861px){.wrap.hero.hero-home{padding-top:104px}}
+.hero-home h1{font-size:clamp(34px,4.2vw,60px);line-height:1.04}
+/* Five-card grids: three on top, two wider below */
+.grid3.g5{grid-template-columns:repeat(6,1fr)}.grid3.g5>div{grid-column:span 2}.grid3.g5>div:nth-child(n+4){grid-column:span 3}
+@media(max-width:860px){.grid3.g5{grid-template-columns:1fr}.grid3.g5>div,.grid3.g5>div:nth-child(n+4){grid-column:auto}}
+/* Icon-only contact buttons (WhatsApp, call) */
+.btn.ico{width:56px;height:56px;padding:0;display:inline-grid;place-items:center}
+.btn.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Product card without media yet */
+.wk .soon{aspect-ratio:16/9;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);font:500 12px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+
+/* iBuild: longer headline needs a smaller size */
+body[data-arm="build"] .hero h1{font-size:clamp(34px,4.4vw,64px);line-height:1.04}
+
+/* Hero stays side by side on phones: copy on the left, small artwork on the right */
+.wrap.hero>div{min-width:0}
+.wrap.hero h1{overflow-wrap:break-word}
+@media(max-width:560px){
+.wrap.hero{grid-template-columns:minmax(0,1fr) clamp(96px,30vw,168px);gap:18px;padding:44px 20px 56px}
+body .wrap.hero h1{font-size:clamp(26px,7.4vw,36px);line-height:1.06;margin:18px 0 20px}
+.wrap.hero .lead{font-size:16px;line-height:1.55;margin-bottom:0}
+.wrap.hero .frame::after{inset:7px}
+.wrap.hero .meta{letter-spacing:.1em}
+.wrap.hero .cta{flex-direction:column;align-items:flex-start;gap:10px}
+.wrap.hero .btn{padding:13px 18px;font-size:14px;white-space:nowrap}
 }
-@media(max-width:860px){.hero-home h1{font-size:clamp(34px,9vw,44px)}}
