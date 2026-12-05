@@ -20,9 +20,20 @@
     window.matchMedia("(min-width: 1181px)").addEventListener("change", function () { setMenu(false); });
   }
 
+  /* Solutions dropdown closes on a choice, an outside click or Escape */
+  var drop = d.querySelector(".drop");
+  if (drop) {
+    d.addEventListener("click", function (e) { if (!drop.contains(e.target) || e.target.closest("a")) drop.open = false; });
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape" && drop.open) { drop.open = false; drop.querySelector("summary").focus(); } });
+  }
+
+  /* A link from another page to one service opens it */
+  var wanted = location.hash && d.getElementById(location.hash.slice(1));
+  if (wanted && wanted.tagName === "DETAILS") wanted.open = true;
+
   /* Reading progress, and the header link for the section on screen */
   var bar = d.createElement("div"); bar.className = "progress"; bar.setAttribute("aria-hidden", "true"); d.body.appendChild(bar);
-  var links = Array.prototype.slice.call(d.querySelectorAll('.page-nav a[href^="#"]'));
+  var links = Array.prototype.slice.call(d.querySelectorAll('.page-nav > a[href^="#"]:not(.btn)'));
   var onScroll = function () {
     var max = d.documentElement.scrollHeight - window.innerHeight;
     bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
@@ -31,12 +42,6 @@
     links.forEach(function (a) { if (a === here) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
   };
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
-  /* On wide screens the service explorer always shows one service */
-  var wide = window.matchMedia("(min-width: 901px)");
-  d.querySelectorAll(".explorer summary").forEach(function (s) {
-    s.addEventListener("click", function (e) { if (wide.matches && s.parentNode.open) e.preventDefault(); });
-  });
 
   /* Videos: one large play button, one video playing at a time */
   d.querySelectorAll(".player").forEach(function (p) {
