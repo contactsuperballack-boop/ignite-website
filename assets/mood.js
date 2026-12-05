@@ -1,6 +1,6 @@
-/* Mood toggle (Ignite page): black and off-white -> iBuild -> iStudios -> Academy -> repeat. Not stored anywhere. */
+/* Mood toggle (Ignite page): black and off-white -> iBuild -> iStudios -> Ignite Dev -> repeat. Not stored anywhere. */
 (function () {
-  var M = [{ k: "mono", n: "Black and off-white" }, { k: "build", n: "iBuild" }, { k: "studios", n: "iStudios" }, { k: "academy", n: "Academy" }], i = 0;
+  var M = [{ k: "mono", n: "Black and off-white" }, { k: "build", n: "iBuild" }, { k: "studios", n: "iStudios" }, { k: "dev", n: "Ignite Dev" }], i = 0;
   var b = document.getElementById("mood"), n = document.getElementById("moodname");
   if (!b) return;
   var pips = b.querySelectorAll(".pips i");

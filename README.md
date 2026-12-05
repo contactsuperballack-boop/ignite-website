@@ -5,8 +5,8 @@ Static site, no build step and no backend.
 - `/` main Ignite page
 - `/build/` iBuild
 - `/studios/` Ignite Studios (iCreate and iMedia)
-- `/academy/` Ignite Academy
-- `/assets/` shared logo, artwork, social preview images, `site.css`, `motion.js`, `contact.js`
+- `/dev/` Ignite Dev (Academy cohorts, Careers and the portfolio builder)
+- `/assets/` shared logo, artwork, social preview images, `fonts/`, `app.css`, `motion.js`, `contact.js`
 - `404.html`, `sitemap.xml`, `robots.txt`, `vercel.json`
 
 ## Deploy on Vercel
@@ -17,7 +17,6 @@ Static site, no build step and no backend.
 1. **Set your domain** (needed for social previews, canonical links and the sitemap):
    `node set-domain.mjs https://yourdomain.com`
 2. **Turn on Vercel Web Analytics** (Project > Analytics). Pages already include the script; it records page views and the events `inquiry_whatsapp`, `inquiry_email` and `contact_*` link clicks. No backend or cookies needed.
-3. Optional: self-host the fonts (Outfit, Instrument Serif, DM Mono) with the `@fontsource` packages for faster loads, then remove the Google Fonts `<link>` tags.
 
 ## Inquiry forms
 Forms open a WhatsApp or email draft for the visitor to review and send. Nothing is stored. Edit the number and email at the top of `assets/contact.js`.
@@ -50,4 +49,7 @@ Notes: the `src/` folder holds readable copies of the CSS (the files in `assets/
 A guided chat widget (`assets/chat.js`, `assets/chat.css`) on the four main pages. No backend: it collects short answers and opens a WhatsApp or email draft. For appointments, set `BOOKING_URL` at the top of `assets/chat.js` to your Cal.com or Calendly link; until then it sends an appointment request instead. Change the WhatsApp number or email in the same file.
 
 ## Editing styles
-The readable CSS lives in `src/assets/` (`site.css`, `premium.css`, `chat.css`, `mood.css`). The pages load the minified `assets/app.css` and `assets/mood.css`. After changing any CSS, run `node src/build-css.mjs` in the site folder. It rebuilds both files and refreshes the `?v=` version numbers on every CSS and JS link so visitors always get the latest files. After editing a JavaScript file in `assets/`, run the same command to refresh its version number.
+The readable CSS lives in `src/assets/` (`ignite.css`, `chat.css`). Pages load the minified `assets/app.css`. After changing CSS or a script in `assets/`, run `node src/build-css.mjs` in the site folder to rebuild and refresh the `?v=` version numbers.
+
+## Search and AI answers
+Page content is in the HTML, so crawlers do not need JavaScript to read it. Each main page has a visible question section with matching FAQPage data; keep the two in step when editing. `robots.txt` allows all crawlers.
