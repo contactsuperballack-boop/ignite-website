@@ -4,7 +4,8 @@
   function track(n) { try { window.va && window.va("event", { name: n }); } catch (e) {} }
   document.querySelectorAll("form[data-who]").forEach(function (f) {
     var who = f.dataset.who, ev = f.dataset.ev || "inquiry", msg = f.nextElementSibling;
-    function g(n) { var e = f.elements[n]; return e && e.value ? e.value.trim() : ""; }
+    var draft = false;
+    function g(n) { var e = f.elements[n], v = e && e.value ? e.value.trim() : ""; return v || (draft && /^(name|email|need|about)$/.test(n) ? "…" : ""); }
     function end(t) { return /[.!?]$/.test(t) ? t : t + "."; }
     function text() {
       var name = g("name"), email = g("email"), org = g("org"), tm = g("time"), kind;
@@ -40,11 +41,42 @@
       e.preventDefault(); track(ev + "_whatsapp");
       window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text()), "_blank"); done("WhatsApp");
     });
-    var em = f.querySelector("button[type=button]");
+    var em = f.querySelector(".cta button[type=button]");
     if (em) em.addEventListener("click", function () {
       if (!f.reportValidity()) return; track(ev + "_email");
       window.location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(f.dataset.subject || who + " inquiry") + "&body=" + encodeURIComponent(text()); done("email");
     });
+    if (f.id === "f" && f.elements.need) enhance();
+
+    /* Main inquiry form: tap-to-choose options, a progress line and a live draft of the message */
+    function el(tag, cls, t) { var e = document.createElement(tag); if (cls) e.className = cls; if (t) e.textContent = t; return e; }
+    function enhance() {
+      var sel = f.elements.need, label = sel.closest("label"), box = el("div", "pick"), title = el("span", "pick-t", label.firstChild.textContent.trim()), chips = [];
+      title.id = "pick-t"; box.setAttribute("role", "group"); box.setAttribute("aria-labelledby", "pick-t"); box.appendChild(title);
+      label.parentNode.insertBefore(box, label);
+      var row;
+      Array.prototype.forEach.call(sel.options, function (o) {
+        if (!o.value) return;
+        var group = o.parentNode.tagName === "OPTGROUP" ? o.parentNode.label : "";
+        if (!row || row.dataset.g !== group) { row = el("div", "chips"); row.dataset.g = group; if (group) row.appendChild(el("small", "", group)); box.appendChild(row); }
+        var b = el("button", "chip", o.text); b.type = "button"; b.setAttribute("aria-pressed", "false"); row.appendChild(b); chips.push([b, o]);
+        b.addEventListener("click", function () { sel.value = o.value; sel.dispatchEvent(new Event("change", { bubbles: true })); });
+      });
+      sel.tabIndex = -1; label.className = "pick-native"; box.appendChild(label);
+
+      var meter = el("div", "meter"), fill = el("i"), count = el("span"), track_ = el("div"); track_.appendChild(fill); meter.appendChild(track_); meter.appendChild(count); f.insertBefore(meter, f.firstChild);
+      var peek = el("div", "peek"), body = el("p"); peek.appendChild(el("b", "", "Your message so far")); peek.appendChild(body); f.insertBefore(peek, f.querySelector(".cta"));
+      var req = Array.prototype.filter.call(f.elements, function (e) { return e.required; });
+      function update() {
+        chips.forEach(function (c) { c[0].setAttribute("aria-pressed", String(c[1].selected)); });
+        var n = req.filter(function (e) { return e.value.trim() && e.checkValidity(); }).length;
+        fill.style.width = (n / req.length * 100) + "%";
+        count.textContent = n === req.length ? "Ready to send" : n + " of " + req.length + " needed details added";
+        peek.hidden = !(g("name") || g("need") || g("about"));
+        draft = true; body.textContent = text(); draft = false;
+      }
+      f.addEventListener("input", update); f.addEventListener("change", update); update();
+    }
   });
   // Cohort links preselect the cohort in the waitlist form
   document.querySelectorAll("[data-cohort]").forEach(function (a) {
@@ -55,7 +87,7 @@
   document.querySelectorAll("[data-need]").forEach(function (a) {
     a.addEventListener("click", function () {
       var s = main && main.elements.need; if (!s) return;
-      Array.prototype.forEach.call(s.options, function (o) { if (o.text === a.dataset.need) s.value = o.value || o.text; });
+      Array.prototype.forEach.call(s.options, function (o) { if (o.text === a.dataset.need) { s.value = o.value || o.text; s.dispatchEvent(new Event("change", { bubbles: true })); } });
     });
   });
   document.querySelectorAll('a[href^="https://wa.me"],a[href^="mailto:"],a[href^="tel:"]').forEach(function (a) {
