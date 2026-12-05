@@ -32,5 +32,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/academy",
+      "destination": "/dev/#academy",
+      "permanent": true
+    },
+    {
+      "source": "/academy/",
+      "destination": "/dev/#academy",
+      "permanent": true
+    }
   ]
 }

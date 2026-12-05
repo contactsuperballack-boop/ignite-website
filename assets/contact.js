@@ -16,6 +16,7 @@
         first += /^not sure/i.test(area) ? " I’m not sure yet which area interests me most." : " I’m most interested in " + area + ".";
         var lv = { "Just starting out": "I’m just starting out.", "Some experience": "I have some experience.", "Working professional": "I’m a working professional." };
         if (lv[level]) first += " " + lv[level];
+        if (/^Cohort/.test(g("cohort"))) first += " I’d like to be in " + g("cohort") + ".";
         out.push("", first, "", "What I’d like to build or do: " + end(g("goal")));
         contact = "You can reach me at " + email + (phone ? " or on WhatsApp at " + phone : "") + ".";
       } else {
@@ -44,6 +45,10 @@
       if (!f.reportValidity()) return; track(ev + "_email");
       window.location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(f.dataset.subject || who + " inquiry") + "&body=" + encodeURIComponent(text()); done("email");
     });
+  });
+  // Cohort links preselect the cohort in the waitlist form
+  document.querySelectorAll("[data-cohort]").forEach(function (a) {
+    a.addEventListener("click", function () { var c = document.querySelector("select[name=cohort]"); if (c) c.value = a.dataset.cohort; });
   });
   // "Ask about this" links preselect the matching option in the main inquiry form
   var main = document.getElementById("f");

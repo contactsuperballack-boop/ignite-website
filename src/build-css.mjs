@@ -1,4 +1,4 @@
-// Rebuilds assets/app.css (site + premium + chat) and assets/mood.css from the readable files in src/assets,
+// Rebuilds assets/app.css (ignite + chat) from the readable files in src/assets,
 // then refreshes the ?v= cache-busting hashes on every CSS/JS reference in the HTML pages.
 // Usage (from the site folder): node src/build-css.mjs
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "fs";
@@ -6,8 +6,7 @@ import { join } from "path";
 import { createHash } from "crypto";
 const min = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/\s*([{};,>])\s*/g, "$1").replace(/:\s+/g, ":").trim();
 const rd = (n) => readFileSync(join("src/assets", n), "utf8");
-writeFileSync("assets/app.css", min(rd("site.css") + "\n" + rd("premium.css") + "\n" + rd("chat.css")));
-writeFileSync("assets/mood.css", min(rd("mood.css")));
+writeFileSync("assets/app.css", min(rd("ignite.css") + "\n" + rd("chat.css")));
 const hash = (f) => createHash("md5").update(readFileSync(join("assets", f))).digest("hex").slice(0, 8);
 (function walk(d) {
   for (const f of readdirSync(d)) {
