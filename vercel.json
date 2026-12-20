@@ -35,13 +35,28 @@
   ],
   "redirects": [
     {
+      "source": "/build",
+      "destination": "/labs/",
+      "permanent": true
+    },
+    {
+      "source": "/build/",
+      "destination": "/labs/",
+      "permanent": true
+    },
+    {
+      "source": "/ibuild",
+      "destination": "/labs/",
+      "permanent": true
+    },
+    {
       "source": "/academy",
-      "destination": "/dev/#academy",
+      "destination": "/dev/#build",
       "permanent": true
     },
     {
       "source": "/academy/",
-      "destination": "/dev/#academy",
+      "destination": "/dev/#build",
       "permanent": true
     }
   ]

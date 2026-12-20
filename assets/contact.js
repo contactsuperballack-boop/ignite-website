@@ -9,7 +9,7 @@
     function end(t) { return /[.!?]$/.test(t) ? t : t + "."; }
     function text() {
       var name = g("name"), email = g("email"), org = g("org"), tm = g("time"), kind;
-      kind = f.dataset.ev === "waitlist" ? "waitlist" : (/iBuild|Studios/.test(who) ? "project" : "inquiry");
+      kind = f.dataset.ev === "waitlist" ? "waitlist" : (/Labs|Studios/.test(who) ? "project" : "inquiry");
       var out = ["Hi " + who + ","], first, contact;
       if (kind === "waitlist") {
         var area = g("area"), level = g("level"), phone = g("phone");

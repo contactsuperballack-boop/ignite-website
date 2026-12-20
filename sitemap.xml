@@ -9,12 +9,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://YOUR-DOMAIN.com/"/>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.com/build/</loc>
+    <loc>https://YOUR-DOMAIN.com/labs/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN.com/build/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://YOUR-DOMAIN.com/build/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN.com/labs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://YOUR-DOMAIN.com/labs/"/>
   </url>
   <url>
     <loc>https://YOUR-DOMAIN.com/studios/</loc>
