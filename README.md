@@ -3,9 +3,9 @@
 Static site, no build step and no backend.
 
 - `/` main Ignite page
-- `/build/` iBuild
+- `/labs/` Ignite Labs
 - `/studios/` Ignite Studios (iCreate and iMedia)
-- `/dev/` Ignite Dev (Academy cohorts, Careers and the portfolio builder)
+- `/dev/` Ignite Dev (Build cohorts, Careers and the portfolio builder)
 - `/assets/` shared logo, artwork, social preview images, `fonts/`, `app.css`, `motion.js`, `contact.js`
 - `404.html`, `sitemap.xml`, `robots.txt`, `vercel.json`
 
@@ -22,7 +22,7 @@ Static site, no build step and no backend.
 Forms open a WhatsApp or email draft for the visitor to review and send. Nothing is stored. Edit the number and email at the top of `assets/contact.js`.
 
 ## Subdomains
-Add `build.`, `studios.` and `academy.` domains to the project, then add host rewrites to `vercel.json`, for example:
+Add `labs.`, `studios.` and `dev.` domains to the project, then add host rewrites to `vercel.json`, for example:
 
 ```json
 "rewrites": [

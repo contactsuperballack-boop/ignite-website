@@ -4,7 +4,7 @@
   var WA = "2347042929458", MAIL = "contact.superballack@gmail.com";
   var BOOKING_URL = "";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var BUILD = ["Mobile apps, websites and SaaS", "MCPs, Skills & Plugins", "AI assistants and Agents", "Knowledge and RAG systems", "Product design & Strategy"];
+  var BUILD = ["AI Assistants and Agents", "Product Design and Development", "MCPs, Skills and Plugins", "Data Models", "Knowledge and RAG Systems"];
   var STUDIOS = ["Motion Graphics", "UI/UX & Graphic Designs", "Scripting & Strategy", "Image & Video Production", "Sound & Voice", "Branding", "Sales & Affiliate Marketing", "Automated Systems & Agents"];
   var AREAS = ["AI and technology (models, prompting, agents)", "Web and app development", "Motion graphics, 3D and design", "Data analytics and data science", "UI/UX and product", "Digital marketing", "Content creation and social media", "Not sure yet"];
   var s = {}, started = false, onText = null;
@@ -89,7 +89,7 @@
   function after(k) { bot("Your " + k + " draft has opened. Review it and send it from there.", function () { chips([{ t: "Start over", go: menu }, { t: "Close chat", go: close }]); }); }
   function finish() {
     var m = compose(), k = s.kind;
-    var sub = k === "waitlist" ? "Ignite Academy waitlist" : k === "appt" ? "Appointment request" : (s.who || "Ignite") + " inquiry";
+    var sub = k === "waitlist" ? "Ignite Build waitlist" : k === "appt" ? "Appointment request" : (s.who || "Ignite") + " inquiry";
     var wl = k === "waitlist" ? "Join on WhatsApp" : k === "appt" ? "Request on WhatsApp" : "Send on WhatsApp";
     var el = k === "waitlist" ? "Join by email" : k === "appt" ? "Request by email" : "Send by email";
     var items = [{ t: wl, go: function () { sendWA(m); } }, { t: el, go: function () { sendMail(m, sub); } }, { t: "Start over", go: menu }];
@@ -99,9 +99,9 @@
 
   function project() {
     bot("Great. Which side of Ignite fits best?", function () {
-      ask(["iBuild: products and systems", "iStudios: creative and media", "Not sure yet"], function (t) {
+      ask(["Ignite Labs: products and systems", "iStudios: creative and media", "Not sure yet"], function (t) {
         s.kind = "project";
-        if (/^iBuild/.test(t)) { s.who = "Ignite iBuild"; needs(BUILD); }
+        if (/^Ignite Labs/.test(t)) { s.who = "Ignite Labs"; needs(BUILD); }
         else if (/^iStudios/.test(t)) { s.who = "Ignite Studios"; needs(STUDIOS); }
         else { s.who = "Ignite"; s.need = "Not sure yet"; time(); }
       });
@@ -111,7 +111,7 @@
   function time() { bot("What’s your ideal timeframe?", function () { ask(["As soon as possible", "Within a month", "In 1 to 3 months", "Just exploring"], function (t) { s.time = t; about(); }); }); }
   function about() { bot("Tell me a little about the project, in a sentence or two.", function () { asktext("Type here", "text", null, function (v) { s.about = v; person(finish); }, "Skip"); }); }
   function academy() {
-    s = { kind: "waitlist", who: "Ignite Academy" };
+    s = { kind: "waitlist", who: "Ignite Build" };
     bot("Lovely. No dates or fees are announced yet, but I can add you to the waitlist. Which area interests you most?", function () {
       ask(AREAS, function (a) { s.area = a;
         bot("And your experience level?", function () {
@@ -125,8 +125,8 @@
   function appt() {
     s = { kind: "appt", who: "Ignite" };
     bot("Happy to set that up. What would you like to talk about?", function () {
-      ask(["A project with iBuild", "Creative work with iStudios", "Ignite Dev", "Something else"], function (t) {
-        s.topic = { "A project with iBuild": "a project with iBuild", "Creative work with iStudios": "creative work with Ignite Studios", "Ignite Dev": "Ignite Academy", "Something else": "something else" }[t];
+      ask(["A project with Ignite Labs", "Creative work with iStudios", "Ignite Dev", "Something else"], function (t) {
+        s.topic = { "A project with Ignite Labs": "a project with Ignite Labs", "Creative work with iStudios": "creative work with Ignite Studios", "Ignite Dev": "Ignite Build", "Something else": "something else" }[t];
         bot("Which time suits you best?", function () {
           ask(["Today", "Tomorrow", "This week", "Next week", "Another time"], function (w) {
             if (w === "Another time") bot("Tell me the day and time that works, and your time zone.", function () { asktext("For example: Friday, 3pm WAT", "text", null, function (v) { s.when = v; person(finish); }); });
@@ -139,21 +139,21 @@
   function services() {
     var back = { t: "Back to menu", go: menu };
     bot("Which would you like to know about?", function () {
-      ask(["iBuild", "iStudios", "Ignite Dev", "The six services"], function (t) {
+      ask(["Ignite Labs", "iStudios", "Ignite Dev", "The five services"], function (t) {
         var txt, link;
-        if (t === "iBuild") { txt = "iBuild is the build engine of Ignite. It builds mobile apps, websites and SaaS, MCPs, skills and plugins, AI assistants and agents, and knowledge and RAG systems."; link = { t: "Open iBuild", href: "/build/" }; }
+        if (t === "Ignite Labs") { txt = "Ignite Labs is the product and AI engineering arm of Ignite. It builds AI assistants and agents, product design and development, MCPs, skills and plugins, data models, and knowledge and RAG systems."; link = { t: "Open Ignite Labs", href: "/labs/" }; }
         else if (t === "iStudios") { txt = "Ignite Studios is the creative engine of Ignite: motion graphics, branding, design, video and sound, for businesses, creators and public-sector teams across Nigeria."; link = { t: "Open iStudios", href: "/studios/" }; }
-        else if (t === "Ignite Dev") { txt = "Ignite Dev covers Academy and Careers. The Academy has Cohort 1, Cohort 2 and Cohort 3, with no dates or fees announced yet. In Careers you can build your portfolio and send it to us to be considered for gigs."; link = { t: "Open Ignite Dev", href: "/dev/" }; }
-        else { txt = "Ignite provides SI Products, Data, Experts, Evaluation, Benchmark and Intelligence, each delivered as a service."; link = { t: "See the services", href: "/#services" }; }
-        bot(txt, function () { chips([link, { t: "Start a project", go: project }, back]); });
+        else if (t === "Ignite Dev") { txt = "Ignite Dev covers Ignite Build and Careers. Ignite Build has Cohort 1, Cohort 2 and Cohort 3, with no dates or fees announced yet. In Careers you can build your portfolio and send it to us to be considered for gigs."; link = { t: "Open Ignite Dev", href: "/dev/" }; }
+        else { txt = "Ignite provides SI Products, Data, Experts, Evaluation and Benchmark, each delivered as a service."; link = { t: "See the services", href: "/#services" }; }
+        bot(txt, function () { chips([link, { t: "Talk to us", go: project }, back]); });
       });
     });
   }
   function menu() {
     s = {};
     bot("Hi, I’m Ignite’s guide. What would you like to do?", function () {
-      ask(["Start a project", "Ask about our services", "Join the Academy waitlist", "Book an appointment"], function (t) {
-        if (/project/.test(t)) project(); else if (/services/.test(t)) services(); else if (/Academy/.test(t)) academy(); else appt();
+      ask(["Talk to us", "Ask about our services", "Join the Build waitlist", "Book an appointment"], function (t) {
+        if (/Talk/.test(t)) project(); else if (/services/.test(t)) services(); else if (/Build/.test(t)) academy(); else appt();
       });
     });
   }
