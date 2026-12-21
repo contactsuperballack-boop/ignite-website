@@ -122,7 +122,6 @@ section h2+.sub+*,section h2+*:not(.sub){margin-top:clamp(40px,5vw,72px)}
 .arm p{color:var(--mut);margin-bottom:28px;transition:color .3s}
 .arm ul{list-style:none;margin:0 0 36px;padding:0;font-size:16px}.arm li{padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
 .arm .go{margin-top:auto;font-weight:600}
-@media(hover:hover) and (min-width:961px){.arm:hover{flex-grow:1.45}}
 .arm:hover,.arm:focus-visible{background:var(--a);border-color:var(--a);color:#fff}.arm:hover p,.arm:focus-visible p{color:#fff}
 @media(max-width:960px){.arms{flex-direction:column}.arm{flex:none}}
 
@@ -330,7 +329,7 @@ header .btn{min-height:42px;padding:8px 18px}
 .hero .btn:not(.ghost):not(.ico):not([type=submit])::after{content:"\2192";font-size:1.1em}
 /* Hero */
 .hero,.hero.has-art{align-items:center;justify-content:center;flex-direction:column;text-align:center;min-height:min(100svh,900px);background:var(--bg);--ink:#F4F4F2;--card:#121211;--line:rgba(255,255,255,.1);--mut:#92928C}
-.hero .media,.hero .art,.hero::after,.hero.has-art::after,.hero canvas:not(.mosaic){display:none}
+.hero::after,.hero.has-art::after,.hero canvas:not(.mosaic){display:none}
 .hero .wrap{display:flex;flex-direction:column;align-items:center;padding-top:150px;padding-bottom:clamp(170px,24vh,250px)}
 .hero h1{font-size:clamp(42px,min(9vw,13vh),118px);line-height:.98;letter-spacing:-.058em;max-width:11.5em;margin:0}
 .hero h1 .ln{display:inline;animation:none}
@@ -370,3 +369,12 @@ footer{background:#111110}
 .arm:hover p,.arm:focus-visible p{color:var(--mut)}
 .arm .go::after{content:"\2192";margin-left:8px}
 @media(min-width:761px) and (max-height:820px){.try{display:none}.hero .askbox{margin-bottom:30px}.hero .wrap{padding-top:112px;padding-bottom:84px}.hero .lead{margin:20px auto 26px}}
+
+/* Hero images back, kept behind the centred text */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero .media{display:block;position:absolute;inset:0;z-index:-2;opacity:.5;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 50% 45%,transparent 0,transparent 22%,#000 78%);mask-image:radial-gradient(ellipse 70% 80% at 50% 45%,transparent 0,transparent 22%,#000 78%)}
+.hero .media img{object-position:50% 40%;transform:scale(1.04)}
+.hero .art{display:block;position:absolute;z-index:-2;right:max(2vw,16px);top:50%;width:min(34vw,460px);transform:translateY(-50%);opacity:.38;pointer-events:none;-webkit-mask-image:radial-gradient(circle,#000 35%,transparent 72%);mask-image:radial-gradient(circle,#000 35%,transparent 72%)}
+.hero .art svg{width:100%;height:auto;display:block}
+@media(min-width:1025px){.hero.has-art .wrap>*{max-width:none}.hero.has-art .wrap>p{max-width:640px;margin-inline:auto}.hero .art{width:min(26vw,380px);right:max(1vw,12px)}}
+@media(max-width:760px){.hero .art{width:78vw;right:-12vw;opacity:.22}.hero .media{opacity:.4}}
