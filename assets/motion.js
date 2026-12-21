@@ -31,6 +31,64 @@
   var wanted = location.hash && d.getElementById(location.hash.slice(1));
   if (wanted && wanted.tagName === "DETAILS") wanted.open = true;
 
+  /* Hero: a field of squares that light up where the pointer passes */
+  var hero = d.querySelector(".hero");
+  if (hero) {
+    var mc = d.createElement("canvas"); mc.className = "mosaic"; mc.setAttribute("aria-hidden", "true"); hero.insertBefore(mc, hero.firstChild);
+    var g = mc.getContext("2d"), CS = 26, cols = 0, rows = 0, base = [], lit = [], dpr = 1, motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches, running = false, ptr = null;
+    var tint = function () {
+      var mood = d.body.getAttribute("data-mood") || d.body.getAttribute("data-arm");
+      if (!mood || mood === "mono" || mood === "home") return [196, 196, 188];
+      var h = getComputedStyle(d.body).getPropertyValue("--glow").trim().replace("#", "");
+      return h.length === 6 ? [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)] : [196, 196, 188];
+    };
+    var fit = function () {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = mc.clientWidth, h = mc.clientHeight; mc.width = w * dpr; mc.height = h * dpr;
+      cols = Math.ceil(w / CS); rows = Math.ceil(h / CS); base = []; lit = [];
+      for (var i = 0; i < cols * rows; i++) { base.push(Math.random()); lit.push(0); }
+      paint();
+    };
+    var paint = function () {
+      var t = tint(), w = mc.clientWidth, h = mc.clientHeight; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+      for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+        var i = r * cols + c, b = base[i], v = 34 + b * 30, L = lit[i];
+        g.fillStyle = "rgb(" + Math.round(v + (t[0] - v) * L * 0.8) + "," + Math.round(v + (t[1] - v) * L * 0.8) + "," + Math.round(v + 2 + (t[2] - v) * L * 0.8) + ")";
+        g.globalAlpha = 0.45 + b * 0.25 + L * 0.3; g.fillRect(c * CS, r * CS, CS - 2, CS - 2);
+      }
+      g.globalAlpha = 1;
+    };
+    var tick = function () {
+      var any = false;
+      if (ptr) for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+        var dx = c * CS + CS / 2 - ptr.x, dy = r * CS + CS / 2 - ptr.y, dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 110) lit[r * cols + c] = Math.max(lit[r * cols + c], 1 - dist / 110);
+      }
+      for (var i = 0; i < lit.length; i++) if (lit[i] > 0.01) { lit[i] *= 0.93; any = true; } else lit[i] = 0;
+      paint(); ptr = null;
+      if (any) requestAnimationFrame(tick); else running = false;
+    };
+    fit(); window.addEventListener("resize", fit);
+    new MutationObserver(paint).observe(d.body, { attributes: true, attributeFilter: ["data-mood"] });
+    if (motion) hero.addEventListener("pointermove", function (e) {
+      var b = mc.getBoundingClientRect(); ptr = { x: e.clientX - b.left, y: e.clientY - b.top };
+      if (!running) { running = true; requestAnimationFrame(tick); }
+    });
+  }
+
+  /* Home: the search box hands what you typed to the enquiry form */
+  var ab = d.getElementById("askbox");
+  if (ab) {
+    d.querySelectorAll(".try button").forEach(function (b) { b.addEventListener("click", function () { ab.q.value = b.textContent; ab.q.focus(); }); });
+    ab.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = d.getElementById("f"), v = ab.q.value.trim();
+      if (f && f.elements.about && v) { f.elements.about.value = v; f.elements.about.dispatchEvent(new Event("input", { bubbles: true })); }
+      var t = d.getElementById("contact"); if (t) t.scrollIntoView({ behavior: "smooth" });
+      if (f && f.elements.name) setTimeout(function () { f.elements.name.focus({ preventScroll: true }); }, 700);
+    });
+  }
+
   /* Reading progress, and the header link for the section on screen */
   var bar = d.createElement("div"); bar.className = "progress"; bar.setAttribute("aria-hidden", "true"); d.body.appendChild(bar);
   var links = Array.prototype.slice.call(d.querySelectorAll('.page-nav > a[href^="#"]:not(.btn)'));
