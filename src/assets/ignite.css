@@ -378,3 +378,23 @@ footer{background:#111110}
 .hero .art svg{width:100%;height:auto;display:block}
 @media(min-width:1025px){.hero.has-art .wrap>*{max-width:none}.hero.has-art .wrap>p{max-width:640px;margin-inline:auto}.hero .art{width:min(26vw,380px);right:max(1vw,12px)}}
 @media(max-width:760px){.hero .art{width:78vw;right:-12vw;opacity:.22}.hero .media{opacity:.4}}
+
+/* ===== Calmer top section: fewer elements, more air ===== */
+.hero h1{text-wrap:balance;font-size:clamp(38px,min(6.2vw,11vh),88px);line-height:1.02;letter-spacing:-.05em;max-width:12.5em}
+.hero .lead{max-width:31em;margin:28px auto 44px;font-size:clamp(17px,1.5vw,20px);line-height:1.55;text-wrap:balance}
+.hero .askbox{width:min(100%,640px);margin:0 auto 26px;padding:7px 7px 7px 20px;border-radius:12px;background:rgba(14,14,13,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hero .askbox input{font-size:18px}
+.hero .more{margin:0;animation:rise .9s .32s cubic-bezier(.16,1,.3,1) both}
+.hero .more a{color:var(--mut);font-size:15px;text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.hero .more a::after{content:"\2193";margin-left:8px}
+.hero .more a:hover{color:var(--ink);border-color:currentColor}
+.hero .media{opacity:.36;-webkit-mask-image:radial-gradient(ellipse 62% 78% at 50% 46%,transparent 0,transparent 34%,#000 86%);mask-image:radial-gradient(ellipse 62% 78% at 50% 46%,transparent 0,transparent 34%,#000 86%)}
+.hero .mosaic{height:34%}
+@media(prefers-reduced-motion:reduce){.hero .more{animation:none}}
+@media(min-width:1181px){
+  .arms-nav a[data-k="home"]{display:none}
+  header .wrap{gap:28px}
+  .page-nav{gap:22px}
+  .arms-nav{margin-right:8px}
+}
+@media(min-width:761px){.hero .wrap{padding-top:clamp(120px,18vh,180px);padding-bottom:clamp(110px,16vh,170px)}}
